@@ -1,0 +1,13 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: orderflow
+    password: localdev
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false

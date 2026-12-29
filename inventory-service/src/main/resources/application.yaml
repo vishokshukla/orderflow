@@ -1,0 +1,13 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/inventory_db
+    username: orderflow
+    password: localdev
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
