@@ -8,6 +8,8 @@ import com.orderflow.order_service.dto.response.OrderItemResponse;
 import com.orderflow.order_service.dto.response.OrderResponse;
 import com.orderflow.order_service.entity.Order;
 import com.orderflow.order_service.entity.OrderItem;
+import com.orderflow.order_service.exception.BadRequestException;
+import com.orderflow.order_service.exception.ResourceNotFoundException;
 import com.orderflow.order_service.repositories.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -35,8 +37,7 @@ public class OrderService {
         Set<UUID> productIds = new HashSet<>();
         for (CreateOrderItemRequest item : createOrderRequest.items()) {
             if (!productIds.add(item.productId())) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
+                throw new BadRequestException(
                         "Repeated product ID: " + item.productId()
                 );
             }
@@ -66,8 +67,9 @@ public class OrderService {
     @Transactional(readOnly = true)
     public OrderResponse getOrder(UUID orderId) {
         Order order = orderRepository.findById(orderId)
-                .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Order Not Found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Order not found"
+                ));
         return mapToOrderResponse(order);
     }
 

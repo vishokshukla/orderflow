@@ -5,6 +5,8 @@ import com.orderflow.inventory_service.dto.request.UpdateProductRequest;
 import com.orderflow.inventory_service.dto.response.ProductResponse;
 import com.orderflow.inventory_service.entities.Product;
 import com.orderflow.inventory_service.entities.Stock;
+import com.orderflow.inventory_service.exception.DuplicateResourceException;
+import com.orderflow.inventory_service.exception.ResourceNotFoundException;
 import com.orderflow.inventory_service.repositories.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -28,7 +30,9 @@ public class ProductService {
     @Transactional
     public ProductResponse saveProduct(CreateProductRequest createProductRequest) {
         if (productRepository.existsBySku(createProductRequest.sku())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Product already exists");
+            throw new DuplicateResourceException(
+                    "Product with this SKU already exists"
+            );
         }
 
         Product product = new Product();
@@ -50,9 +54,10 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public ProductResponse getProductById(UUID id) {
-        Product product = productRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Product not found"
-        ));
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Product not found"
+                ));
         return mapToResponse(product);
     }
 
