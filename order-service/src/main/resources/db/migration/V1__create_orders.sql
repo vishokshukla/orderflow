@@ -6,7 +6,7 @@ CREATE TABLE orders
     total_amount NUMERIC(12, 2) NOT NULL CHECK (total_amount >= 0),
     created_at   TIMESTAMPTZ    NOT NULL DEFAULT NOW(),
     updated_at   TIMESTAMPTZ,
-    version      BIGINT NOT NULL DEFAULT 0
+    version      BIGINT         NOT NULL DEFAULT 0
 );
 
 CREATE TABLE order_items
@@ -15,9 +15,9 @@ CREATE TABLE order_items
     order_id   UUID           NOT NULL,
     product_id UUID           NOT NULL,
     quantity   INT            NOT NULL CHECK (quantity > 0),
-    unit_price NUMERIC(12, 2) NOT NULL CHECK (unit_price >= 0)
-        CONSTRAINT fk_order_id FOREIGN KEY (order_id)
-                         REFERENCES orders(id)
+    unit_price NUMERIC(12, 2) NOT NULL CHECK (unit_price >= 0),
+    CONSTRAINT fk_order_id FOREIGN KEY (order_id)
+        REFERENCES orders (id)
 );
 
 CREATE INDEX idx_order_items_order_id ON order_items (order_id);
