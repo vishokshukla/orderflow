@@ -18,4 +18,9 @@
 		<module>order-service</module>
 	</modules>
 
+	<properties>
+		<java.version>25</java.version>
+		<springdoc.version>3.2.1</springdoc.version>
+	</properties>
+
 </project>

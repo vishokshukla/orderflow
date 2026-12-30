@@ -3,11 +3,19 @@ server:
 spring:
   application:
     name: inventory-service
+  threads:
+    virtual:
+      enabled: true
   datasource:
     url: jdbc:postgresql://localhost:5432/inventory_db
-    username: orderflow
-    password: localdev
+    username: ${DB_USER:orderflow}
+    password: ${DB_PASSWORD:localdev}
   jpa:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
