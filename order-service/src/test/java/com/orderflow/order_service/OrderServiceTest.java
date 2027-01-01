@@ -1,7 +1,7 @@
 package com.orderflow.order_service;
 
 import com.orderflow.order_service.config.OrderProperties;
-import com.orderflow.order_service.config.OrderStatus;
+import com.orderflow.order_service.enums.OrderStatus;
 import com.orderflow.order_service.dto.request.CreateOrderItemRequest;
 import com.orderflow.order_service.dto.request.CreateOrderRequest;
 import com.orderflow.order_service.dto.response.OrderResponse;

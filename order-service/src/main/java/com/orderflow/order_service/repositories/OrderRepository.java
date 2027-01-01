@@ -1,6 +1,6 @@
 package com.orderflow.order_service.repositories;
 
-import com.orderflow.order_service.config.OrderStatus;
+import com.orderflow.order_service.enums.OrderStatus;
 import com.orderflow.order_service.entity.Order;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

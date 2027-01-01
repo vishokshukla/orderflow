@@ -1,7 +1,6 @@
 package com.orderflow.order_service.controller;
 
-import com.orderflow.order_service.config.OrderProperties;
-import com.orderflow.order_service.config.OrderStatus;
+import com.orderflow.order_service.enums.OrderStatus;
 import com.orderflow.order_service.dto.request.CreateOrderRequest;
 import com.orderflow.order_service.dto.response.OrderResponse;
 import com.orderflow.order_service.service.OrderService;
@@ -16,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
 @RestController

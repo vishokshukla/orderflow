@@ -1,6 +1,6 @@
 package com.orderflow.order_service.dto.response;
 
-import com.orderflow.order_service.config.OrderStatus;
+import com.orderflow.order_service.enums.OrderStatus;
 
 import java.math.BigDecimal;
 import java.time.Instant;

@@ -1,7 +1,7 @@
 package com.orderflow.order_service.service;
 
 import com.orderflow.order_service.config.OrderProperties;
-import com.orderflow.order_service.config.OrderStatus;
+import com.orderflow.order_service.enums.OrderStatus;
 import com.orderflow.order_service.dto.request.CreateOrderItemRequest;
 import com.orderflow.order_service.dto.request.CreateOrderRequest;
 import com.orderflow.order_service.dto.response.OrderItemResponse;
@@ -15,10 +15,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.*;
