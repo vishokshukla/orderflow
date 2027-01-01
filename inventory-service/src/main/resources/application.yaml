@@ -16,9 +16,9 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
-  mvc:
-    problemdetails:
-      enabled: true
+#  mvc:
+#    problemdetails:
+#      enabled: true
 management:
   endpoints:
     web:

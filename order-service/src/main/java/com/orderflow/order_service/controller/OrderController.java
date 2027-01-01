@@ -32,7 +32,7 @@ public class OrderController {
         OrderResponse order = orderService.createOrder(createOrderRequest);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
-                .path("/id")
+                .path("/{id}")
                 .buildAndExpand(order.id())
                 .toUri();
 

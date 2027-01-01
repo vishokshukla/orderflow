@@ -4,6 +4,7 @@ import com.orderflow.inventory_service.dto.request.CreateProductRequest;
 import com.orderflow.inventory_service.dto.request.UpdateProductRequest;
 import com.orderflow.inventory_service.dto.response.ProductResponse;
 import com.orderflow.inventory_service.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,28 +26,20 @@ public class ProductController {
     private final ProductService productService;
 
     @PostMapping
-    public ResponseEntity<ProductResponse> createProduct(@RequestBody CreateProductRequest createProductRequest) {
-        try {
-            ProductResponse productResponse = productService.saveProduct(createProductRequest);
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/id")
-                    .buildAndExpand(productResponse.id())
-                    .toUri();
-            return ResponseEntity.created(location).body(productResponse);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
-        }
+    public ResponseEntity<ProductResponse> createProduct(@Valid @RequestBody CreateProductRequest createProductRequest) {
+        ProductResponse productResponse = productService.saveProduct(createProductRequest);
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(productResponse.id())
+                .toUri();
+        return ResponseEntity.created(location).body(productResponse);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ProductResponse> getProduct(@PathVariable UUID id) {
-        try {
-            ProductResponse product = productService.getProductById(id);
-            return ResponseEntity.ok(product);
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+        ProductResponse product = productService.getProductById(id);
+        return ResponseEntity.ok(product);
     }
 
     @GetMapping
@@ -54,24 +47,14 @@ public class ProductController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
-        try {
-            List<ProductResponse> products = productService.getProductByPage(page, size);
-            return ResponseEntity.ok(products);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
-        }
+        List<ProductResponse> products = productService.getProductByPage(page, size);
+        return ResponseEntity.ok(products);
     }
 
     @PutMapping("/{id}/stock")
     public ResponseEntity<ProductResponse> updateProduct(@PathVariable UUID id, @RequestBody UpdateProductRequest updateProductRequest) {
-        try {
-            ProductResponse productResponse = productService.updateStockByProductId(id, updateProductRequest);
-            return ResponseEntity.ok(productResponse);
-        } catch (Exception e) {
-            if (e instanceof ResponseStatusException ex && ex.getStatusCode() == HttpStatus.NOT_FOUND)
-                return ResponseEntity.notFound().build();
-            return ResponseEntity.badRequest().build();
-        }
+        ProductResponse productResponse = productService.updateStockByProductId(id, updateProductRequest);
+        return ResponseEntity.ok(productResponse);
     }
 
 }

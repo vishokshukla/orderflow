@@ -44,6 +44,7 @@ public class OrderControllerTest {
     private final UUID productId =
             UUID.fromString("7b6c1f2e-1111-4222-8333-944455556666");
 
+    @Test
     void createOrder_shouldReturn201WhenOrderIsCreated() throws Exception {
         String requestJson = """
                 {
@@ -101,7 +102,7 @@ public class OrderControllerTest {
                 }
                 """;
 
-        mockMvc.perform(post("/api/v1/orders")
+        mockMvc.perform(post("/orders")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson))
 
@@ -118,7 +119,7 @@ public class OrderControllerTest {
                     "items": []
                 }
                 """;
-        mockMvc.perform(post("orders")
+        mockMvc.perform(post("/orders")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isBadRequest());
